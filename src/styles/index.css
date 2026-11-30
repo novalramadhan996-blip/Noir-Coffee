@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+
+/* ── NOIRÉ design tokens ─────────────────────────────────────────────── */
+@theme {
+  --color-canvas: #f5f1e9; /* primary background */
+  --color-surface: #fffcf6; /* raised surface */
+  --color-ink: #292722; /* primary text */
+  --color-muted: #827b70; /* secondary text */
+  --color-accent: #a65e3b; /* brand accent */
+  --color-accent-deep: #8c4d30; /* hover accent */
+  --color-coffee: #493326; /* deep coffee */
+  --color-line: #e5ded2; /* borders */
+  --color-success: #58745b;
+  --color-error: #b84b40;
+
+  --font-serif: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+
+  --shadow-soft: 0 1px 2px rgb(41 39 34 / 0.04), 0 8px 24px -12px rgb(41 39 34 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(41 39 34 / 0.05), 0 16px 40px -16px rgb(41 39 34 / 0.2);
+
+  --animate-drawer-in: drawer-in 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-rise-in: rise-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-toast-in: toast-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-pop: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* ── Base ────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    @apply font-serif tracking-[-0.01em];
+    text-wrap: balance;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  img {
+    @apply select-none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Utility: editorial small caps label */
+.eyebrow {
+  @apply text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-muted;
+}
+
+/* Hide scrollbar for filter chip rails on mobile */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
